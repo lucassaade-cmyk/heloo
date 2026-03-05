@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Heloisa ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow: hidden;
+            position: relative;
+        }
+        /* CORAÇÕES */
+        
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            color: #ff4d6d;
+            filter: drop-shadow(0 0 15px #ff4d6d);
+            animation: floatHeart linear infinite;
+            user-select: none;
+            will-change: transform;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+        /* PÉTALAS */
+        
+        .petal {
+            position: fixed;
+            top: -10px;
+            font-size: 22px;
+            pointer-events: none;
+            animation: fallPetal linear forwards;
+            z-index: 2;
+        }
+        
+        @keyframes fallPetal {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+        /* FUNDO */
+        
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(40, 10, 20, 0.3) 0%, rgba(20, 5, 15, 0.8) 80%, rgba(10, 5, 10, 0.95) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .glow-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 77, 109, 0.1) 0%, transparent 50%);
+            z-index: 2;
+            pointer-events: none;
+            animation: glowPulse 5s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        /* TEXTO */
+        
+        .credits-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+        
+        .credits-container {
+            position: absolute;
+            bottom: 0;
+            max-width: 800px;
+            width: 90%;
+            padding: 20px;
+            color: #fff0f5;
+            text-shadow: 0 0 20px #ff4d6d;
+            text-align: center;
+            animation: scrollUp 160s linear infinite;
+        }
+        
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(100vh);
+            }
+            100% {
+                transform: translateY(-250vh);
+            }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #ffe6f0;
+            letter-spacing: 4px;
+            border-bottom: 3px solid #ff4d6d;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin: 2rem 0;
+            color: #ffb6c1;
+        }
+        
+        p {
+            font-size: 2rem;
+            line-height: 1.8;
+            margin: 1.5rem 0;
+        }
+        
+        .periodo-box {
+            font-size: 2.6rem;
+            background: rgba(255, 77, 109, 0.2);
+            border-radius: 60px;
+            padding: 20px 40px;
+            display: inline-block;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 77, 109, 0.6);
+        }
+        
+        .dias-contador {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff4d6d, #ff8c9a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .mensagem-especial {
+            font-size: 2.2rem;
+            margin: 40px 0;
+            padding: 20px;
+            border-left: 4px solid #ff4d6d;
+            border-right: 4px solid #ff4d6d;
+            font-style: italic;
+        }
+        
+        .assinatura {
+            font-size: 2.5rem;
+            margin-top: 50px;
+            color: #ffb6c1;
+            font-family: 'Brush Script MT', cursive;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MÚSICA -->
+    <iframe width="0" height="0" src="https://www.youtube.com/embed/QhPBh3G2x2k?autoplay=1&loop=1&playlist=QhPBh3G2x2k" allow="autoplay">
+</iframe>
+
+    <div class="hearts-background" id="heartsContainer"></div>
+
+    <div class="vignette"></div>
+    <div class="glow-overlay"></div>
+
+    <div class="credits-wrapper">
+        <div class="credits-container" id="creditsText"></div>
+    </div>
+
+    <script>
+        (function() {
+
+            const startDate = new Date(2025, 3, 12);
+            const today = new Date();
+
+            const seuNome = "Lucas";
+            const nomeNamorada = "Heloisa";
+
+            const startUtc = Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+            const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+
+            const diffDays = Math.floor((todayUtc - startUtc) / (1000 * 60 * 60 * 24));
+
+            /* TEXTO */
+
+            const messageHTML = `
+
+<h1>💌 Para ${nomeNamorada} 💌</h1>
+
+<p>
+Hoje o céu amanheceu mais bonito,
+as flores desabrocharam com mais cor,
+e o mundo inteiro parece celebrar
+o dia mais especial do ano:
+</p>
+
+<h2>✨ O SEU ANIVERSÁRIO ✨</h2>
+
+<p>
+Nossa história começou a ser escrita em:
+</p>
+
+<div class="periodo-box">
+12 de Abril de 2025
+</div>
+
+<p>
+Desde aquele momento,
+cada segundo ao seu lado
+é um presente.
+</p>
+
+<div class="dias-contador">
+❤️ ${diffDays} dias de amor ❤️
+</div>
+
+<div class="mensagem-especial">
+"Antes de você, a vida era apenas dias.
+Depois de você,
+cada dia é uma história de amor."
+</div>
+
+<h2>🌟 FELIZ ANIVERSÁRIO 🌟</h2>
+
+<p>
+Que seus sonhos se realizem,
+e nosso amor continue crescendo.
+</p>
+
+<div class="assinatura">
+Com todo meu amor ❤️<br>
+${seuNome}
+</div>
+
+`;
+
+            document.getElementById("creditsText").innerHTML = messageHTML;
+
+            /* CORAÇÕES */
+
+            function createHeart() {
+
+                const heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML = ["❤️", "💖", "💗", "💓", "💕"][Math.floor(Math.random() * 5)];
+
+                heart.style.left = Math.random() * 100 + "%";
+
+                heart.style.fontSize = (15 + Math.random() * 30) + "px";
+
+                heart.style.animationDuration = (10 + Math.random() * 15) + "s";
+
+                document.getElementById("heartsContainer").appendChild(heart);
+
+                setTimeout(() => heart.remove(), 20000);
+
+            }
+
+            setInterval(createHeart, 900);
+
+            /* PÉTALAS */
+
+            function createPetal() {
+
+                const petal = document.createElement("div");
+
+                petal.className = "petal";
+
+                petal.innerHTML = "🌹";
+
+                petal.style.left = Math.random() * 100 + "vw";
+
+                petal.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+                document.body.appendChild(petal);
+
+                setTimeout(() => petal.remove(), 12000);
+
+            }
+
+            setInterval(createPetal, 700);
+
+            /* CORAÇÕES REAGINDO AO MOUSE */
+
+            document.addEventListener("mousemove", (e) => {
+
+                const hearts = document.querySelectorAll(".heart");
+
+                hearts.forEach((heart, index) => {
+
+                    const speed = (index % 5) * 0.2;
+
+                    const x = (window.innerWidth / 2 - e.clientX) * speed;
+                    const y = (window.innerHeight / 2 - e.clientY) * speed;
+
+                    heart.style.transform = `translate(${x}px,${y}px)`;
+
+                });
+
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>
